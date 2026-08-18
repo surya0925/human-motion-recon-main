@@ -53,7 +53,7 @@ In the notebook, run the setup cell that clones VideoPose3D and downloads `data_
 - Visual inspection is the primary quick check for temporal smoothing and interpolation quality; quantitative reconstruction metrics (MSE/L1 on held-out frames) should be added in the ML training notebook.
 
 ## Limitations & suggested next steps
-- ML training (BiLSTM + attention): scaffolding is described but a full training notebook is not yet included. I can add a runnable `models_bilstm.ipynb` that implements:
+- ML training (BiLSTM + attention): scaffolding is described
   - sequence creation + masking, Keras/TensorFlow BiLSTM + attention model, training loop, checkpointing, and evaluation metrics.
 - 3D lifting: integration with VideoPose3D for 2D→3D lifting and quantitative 3D pose error reporting (MPJPE) is a natural extension.
 - Real-video robustness: include a domain-adaptation step or refine MediaPipe outputs with a small labeled subset of MoCap↔video pairs.
@@ -63,9 +63,3 @@ In the notebook, run the setup cell that clones VideoPose3D and downloads `data_
 
 ---
 
-If you want, I can now:
-1. Add `models_bilstm.ipynb` implementing a full Bidirectional LSTM + attention training pipeline and a small demo using a subset of Human3.6M, or
-2. Extend `Assignment Week 4.ipynb` to include a complete Part 2 training implementation (in-notebook), or
-3. Create a small inference script (`inference.py`) that applies the smoothing + an exported model to a MediaPipe-extracted keypoint sequence from an input video.
-
-Tell me which option you prefer and I will add the files and update the README with run commands and expected outputs.
